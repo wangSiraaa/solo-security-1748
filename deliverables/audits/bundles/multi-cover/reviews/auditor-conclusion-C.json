@@ -1,0 +1,53 @@
+{
+  "schema": "archive-coop-envelope/1",
+  "algorithm": "Ed25519",
+  "key_id": "remote-auditor-2026",
+  "data": {
+    "type": "audit-conclusion",
+    "conclusion_id": "AUDIT-AUDIT-MULTI-COVER-C-2026-11-27",
+    "issued_at": "2026-11-27T08:00:00Z",
+    "auditor": "remote-auditor-2026",
+    "case_id": "AUDIT-MULTI-COVER",
+    "ledger_envelope_sha256": "2e9c543334c4a37c8ddd63fb2320fef12c1fc9e2c3e7fbb6bef86462c4a8a159",
+    "refund_request": {
+      "order_id": "C",
+      "payer": "张三"
+    },
+    "result": {
+      "feasible": true,
+      "reason_code": null,
+      "reason": null,
+      "settled_order_ids": [
+        "C"
+      ],
+      "feasible_reconciliation_count": 1,
+      "solutions_truncated": false,
+      "must_receipts": [
+        "r3",
+        "r5"
+      ],
+      "possible_receipts": [],
+      "never_receipts": [],
+      "example_reconciliation": {
+        "assignment": {
+          "r3": "C",
+          "r5": "C"
+        },
+        "order_covers": {
+          "C": [
+            "r3",
+            "r5"
+          ]
+        },
+        "order_sums": {
+          "C": 8
+        },
+        "held_receipts": [],
+        "exact_cover_holds": true
+      },
+      "input_digest": "ded2d8d6778b5f0c6241f653ad41642d956662052ebc3ff1cb041febdf9cd525",
+      "cross_library_copies": []
+    }
+  },
+  "signature_b64": "RYx8ZKdOBSi8Axd43BOEEI+0M1ti9bhUrTc6O09h4FyDHEtIFLc+RBuQ+vduaCvCJqizIInxqmkmLTsgwsqOCg=="
+}

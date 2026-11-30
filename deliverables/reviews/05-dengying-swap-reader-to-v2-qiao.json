@@ -7,13 +7,13 @@
   "report": {
     "ok": false,
     "summary": "NOT VERIFIED (8 failure(s)); first break is reader-original.",
-    "bundle": "/tmp/external-review-05-dengying-swap-reader-to-v2-qiao-_lha8r3u/dengying-registry-timely",
-    "reader_original": "/tmp/external-review-05-dengying-swap-reader-to-v2-qiao-_lha8r3u/reader-brought-by-foreign-process/DENG-YING-v2-qiao.txt",
+    "bundle": "/tmp/external-review-05-dengying-swap-reader-to-v2-qiao-0r8ez3tk/dengying-registry-timely",
+    "reader_original": "/tmp/external-review-05-dengying-swap-reader-to-v2-qiao-0r8ez3tk/reader-brought-by-foreign-process/DENG-YING-v2-qiao.txt",
     "verifier_now": "2026-11-27T09:00:00Z",
     "earliest_admissible_anchor": null,
     "break_at": {
       "artifact_id": "reader-original",
-      "path": "/tmp/external-review-05-dengying-swap-reader-to-v2-qiao-_lha8r3u/reader-brought-by-foreign-process/DENG-YING-v2-qiao.txt",
+      "path": "/tmp/external-review-05-dengying-swap-reader-to-v2-qiao-0r8ez3tk/reader-brought-by-foreign-process/DENG-YING-v2-qiao.txt",
       "reason": "SHA-256 mismatch with manifest"
     },
     "failure_count": 8,

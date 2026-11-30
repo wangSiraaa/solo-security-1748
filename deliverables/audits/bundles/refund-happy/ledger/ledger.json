@@ -1,0 +1,19 @@
+{
+  "schema": "archive-coop-envelope/1",
+  "algorithm": "Ed25519",
+  "key_id": "merchant-book-2023",
+  "data": {
+    "type": "subscription-ledger",
+    "ledger_id": "LEDGER-AUDIT-REFUND-HAPPY",
+    "version": 1,
+    "issued_at": "2026-10-06T09:00:00Z",
+    "orders": [
+      {
+        "artifact_id": "order:R",
+        "envelope_sha256": "81e715b38fb76b079e01159ab8ff8bb6738bf561aaf671da5c30a92f872c4141",
+        "order_id": "R"
+      }
+    ]
+  },
+  "signature_b64": "QPslViqp5GOsGy50VJBOQxLGg4o2q2gd9yo6wLrYXNOWVV1V3ryOhKp6FP2hoaiEqnG6v5Po4QkkRGwr9cyBCQ=="
+}

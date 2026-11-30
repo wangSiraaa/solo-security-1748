@@ -1,0 +1,31 @@
+{
+  "schema": "audit-bundle-manifest/1",
+  "case_id": "AUDIT-REFUND-HAPPY",
+  "title": "x 必属原单、另柜已退 2、本柜最多再退 3",
+  "simulated": true,
+  "policy": "audit-policy.json",
+  "trust_dir": "trust",
+  "artifacts": [
+    {
+      "id": "ledger",
+      "path": "ledger/ledger.json",
+      "kind": "ledger"
+    },
+    {
+      "id": "order:R",
+      "path": "orders/R.json",
+      "kind": "order"
+    },
+    {
+      "id": "receipt:x",
+      "path": "receipts/x.json",
+      "kind": "receipt"
+    }
+  ],
+  "order_ids": [
+    "R"
+  ],
+  "receipt_ids": [
+    "x"
+  ]
+}

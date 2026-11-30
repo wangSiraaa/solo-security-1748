@@ -7,8 +7,8 @@
   "report": {
     "ok": false,
     "summary": "NOT VERIFIED (1 failure(s)); first break is renewal-4.",
-    "bundle": "/tmp/external-review-04-dengying-last-renewal-late-s4398afy/dengying-late-renewal-after-deadline",
-    "reader_original": "/tmp/external-review-04-dengying-last-renewal-late-s4398afy/reader-brought-by-foreign-process/DENG-YING-v1-tui.txt",
+    "bundle": "/tmp/external-review-04-dengying-last-renewal-late-n9cgg1yh/dengying-late-renewal-after-deadline",
+    "reader_original": "/tmp/external-review-04-dengying-last-renewal-late-n9cgg1yh/reader-brought-by-foreign-process/DENG-YING-v1-tui.txt",
     "verifier_now": "2026-11-27T09:00:00Z",
     "earliest_admissible_anchor": {
       "artifact_id": "crosscheck-2025",

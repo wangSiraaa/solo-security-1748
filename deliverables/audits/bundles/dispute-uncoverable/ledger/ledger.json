@@ -1,0 +1,19 @@
+{
+  "schema": "archive-coop-envelope/1",
+  "algorithm": "Ed25519",
+  "key_id": "merchant-book-2023",
+  "data": {
+    "type": "subscription-ledger",
+    "ledger_id": "LEDGER-AUDIT-DISPUTE-UNCOVERABLE",
+    "version": 1,
+    "issued_at": "2026-10-06T09:00:00Z",
+    "orders": [
+      {
+        "artifact_id": "order:D",
+        "envelope_sha256": "718f5a257e7bc2e0e321146d0df32d00c08f5221c6fcdeecb13fd17f30c95888",
+        "order_id": "D"
+      }
+    ]
+  },
+  "signature_b64": "Gz8ocBazUY6lrB1HwRx1Q1rHW9ckrPe+yWpdlckMuOPEdBjuAwvkV35fumRgMjioBReeMt/cEHw6ijwkmp/+Ag=="
+}

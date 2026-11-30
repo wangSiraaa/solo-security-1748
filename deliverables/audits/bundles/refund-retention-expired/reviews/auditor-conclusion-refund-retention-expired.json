@@ -1,0 +1,50 @@
+{
+  "schema": "archive-coop-envelope/1",
+  "algorithm": "Ed25519",
+  "key_id": "remote-auditor-2026",
+  "data": {
+    "type": "audit-conclusion",
+    "conclusion_id": "AUDIT-AUDIT-REFUND-EXPIRED-R-2026-11-27",
+    "issued_at": "2026-11-27T08:00:00Z",
+    "auditor": "remote-auditor-2026",
+    "case_id": "AUDIT-REFUND-EXPIRED",
+    "ledger_envelope_sha256": "94082372a3f0412cec3188c69b612c35d281554bd95771005c1967b298266ff2",
+    "refund_request": {
+      "order_id": "R",
+      "payer": "李四"
+    },
+    "result": {
+      "feasible": true,
+      "reason_code": null,
+      "reason": null,
+      "settled_order_ids": [
+        "R"
+      ],
+      "feasible_reconciliation_count": 1,
+      "solutions_truncated": false,
+      "must_receipts": [
+        "old1"
+      ],
+      "possible_receipts": [],
+      "never_receipts": [],
+      "example_reconciliation": {
+        "assignment": {
+          "old1": "R"
+        },
+        "order_covers": {
+          "R": [
+            "old1"
+          ]
+        },
+        "order_sums": {
+          "R": 5
+        },
+        "held_receipts": [],
+        "exact_cover_holds": true
+      },
+      "input_digest": "f55a079067d44c0b484e15c8ded25b11efbd61721a6361ec3a0867305586a405",
+      "cross_library_copies": []
+    }
+  },
+  "signature_b64": "geQRK0AsAmMCPUMJQlC42Fm5pmDoPY/eBdk6LrHnPRE71K3gFEn03Kuud+kRt7N1R71/l4HNS6r/8bUcWMQNCQ=="
+}

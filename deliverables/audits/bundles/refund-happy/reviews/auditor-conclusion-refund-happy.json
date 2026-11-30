@@ -1,0 +1,50 @@
+{
+  "schema": "archive-coop-envelope/1",
+  "algorithm": "Ed25519",
+  "key_id": "remote-auditor-2026",
+  "data": {
+    "type": "audit-conclusion",
+    "conclusion_id": "AUDIT-AUDIT-REFUND-HAPPY-R-2026-11-27",
+    "issued_at": "2026-11-27T08:00:00Z",
+    "auditor": "remote-auditor-2026",
+    "case_id": "AUDIT-REFUND-HAPPY",
+    "ledger_envelope_sha256": "bf610182840e03aac5c5f1bba2c674943c946cd0f64f524a2d96dbb8ffb13d3a",
+    "refund_request": {
+      "order_id": "R",
+      "payer": "张三"
+    },
+    "result": {
+      "feasible": true,
+      "reason_code": null,
+      "reason": null,
+      "settled_order_ids": [
+        "R"
+      ],
+      "feasible_reconciliation_count": 1,
+      "solutions_truncated": false,
+      "must_receipts": [
+        "x"
+      ],
+      "possible_receipts": [],
+      "never_receipts": [],
+      "example_reconciliation": {
+        "assignment": {
+          "x": "R"
+        },
+        "order_covers": {
+          "R": [
+            "x"
+          ]
+        },
+        "order_sums": {
+          "R": 5
+        },
+        "held_receipts": [],
+        "exact_cover_holds": true
+      },
+      "input_digest": "aece5fbb0e0de98296b90f37cba68b80f690b7d1bf697e4df78e0f15a62ecf40",
+      "cross_library_copies": []
+    }
+  },
+  "signature_b64": "+2t3MjwkA5ITVIZ9kqoLBqqbgY0goQIGkTy1R2y7yky4nVEtrKbA4xLJWjmj72m4r8odYE+gwGy9FI2TuYiWCQ=="
+}

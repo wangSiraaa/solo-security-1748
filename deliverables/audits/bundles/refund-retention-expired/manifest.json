@@ -1,0 +1,31 @@
+{
+  "schema": "audit-bundle-manifest/1",
+  "case_id": "AUDIT-REFUND-EXPIRED",
+  "title": "实收条超出出纳退款保留期",
+  "simulated": true,
+  "policy": "audit-policy.json",
+  "trust_dir": "trust",
+  "artifacts": [
+    {
+      "id": "ledger",
+      "path": "ledger/ledger.json",
+      "kind": "ledger"
+    },
+    {
+      "id": "order:R",
+      "path": "orders/R.json",
+      "kind": "order"
+    },
+    {
+      "id": "receipt:old1",
+      "path": "receipts/old1.json",
+      "kind": "receipt"
+    }
+  ],
+  "order_ids": [
+    "R"
+  ],
+  "receipt_ids": [
+    "old1"
+  ]
+}

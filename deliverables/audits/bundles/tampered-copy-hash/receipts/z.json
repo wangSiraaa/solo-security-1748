@@ -1,0 +1,19 @@
+{
+  "schema": "archive-coop-envelope/1",
+  "algorithm": "Ed25519",
+  "key_id": "payment-clerk-2026",
+  "data": {
+    "type": "payment-receipt",
+    "receipt_id": "z",
+    "payer": "张三",
+    "amount": 5,
+    "currency": "CNY",
+    "receipt_date": "2026-10-11",
+    "eligible_order_ids": [
+      "A"
+    ],
+    "source_library": "城东分馆",
+    "issued_at": "2026-10-08T10:00:00Z"
+  },
+  "signature_b64": "tLYLXuNPynwZRqEzxPS9waEMg6dl3swD7MeW1MljsGG7+t0mssIHeOYCcNNyvkTtOLkhFFnmcnfGe8CjfP4VBg=="
+}

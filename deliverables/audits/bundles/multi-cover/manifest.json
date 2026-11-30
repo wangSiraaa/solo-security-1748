@@ -1,0 +1,41 @@
+{
+  "schema": "audit-bundle-manifest/1",
+  "case_id": "AUDIT-MULTI-COVER",
+  "title": "一单 8 由 3+5 凑足，余条可留待认领",
+  "simulated": true,
+  "policy": "audit-policy.json",
+  "trust_dir": "trust",
+  "artifacts": [
+    {
+      "id": "ledger",
+      "path": "ledger/ledger.json",
+      "kind": "ledger"
+    },
+    {
+      "id": "order:C",
+      "path": "orders/C.json",
+      "kind": "order"
+    },
+    {
+      "id": "receipt:r3",
+      "path": "receipts/r3.json",
+      "kind": "receipt"
+    },
+    {
+      "id": "receipt:r5",
+      "path": "receipts/r5.json",
+      "kind": "receipt"
+    }
+  ],
+  "order_ids": [
+    "C"
+  ],
+  "receipt_ids": [
+    "r3",
+    "r5"
+  ],
+  "refund_request": {
+    "order_id": "C",
+    "payer": "张三"
+  }
+}

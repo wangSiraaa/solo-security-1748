@@ -88,7 +88,7 @@
       "summary": "NOT VERIFIED (8 failure(s)); first break is reader-original.",
       "break_at": {
         "artifact_id": "reader-original",
-        "path": "/tmp/coop-mutation-sequence-oh1tjmg3/reader/DENG-YING-v2-qiao.txt",
+        "path": "/tmp/coop-mutation-sequence-6cilw50w/reader/DENG-YING-v2-qiao.txt",
         "reason": "SHA-256 mismatch with manifest"
       }
     }

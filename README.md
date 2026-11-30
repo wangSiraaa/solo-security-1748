@@ -56,6 +56,27 @@ unzip -q deliverables/bundles/qixia-crosslibrary.zip -d "$tmp"
 python3 "$tmp/qixia-crosslibrary/verify_independent.py" "$tmp/qixia-crosslibrary"
 ```
 
+## 征订款审计与出纳退款
+
+同一套签名 envelope / 独立验证器纪律上的第二条业务线：商户的有章老征订簿与实际收款条
+交给异地审计员，穷举全部「整单恰好凑足、条不可拆、不两用、余条可留待认领」的可行对账，
+判定一笔退款原单的实收条**必属 / 可属（给两种完整对账）/ 不可属（给出排除的整单约束）**，
+无可行对账则先出争议件；出纳再按必属性、具名付款人、退款保留期与每条可退余额闸门办理。
+
+```bash
+# 独立审计（ZIP 内自带仅标准库的验证器，可在陌生机器离线跑）
+python3 deliverables/audit_independent.py audit \
+  deliverables/audits/bundles/refund-lifecycle.zip --order A --payer 张三 --json
+# 出纳退款闸门
+python3 deliverables/audit_independent.py refund \
+  deliverables/audits/bundles/refund-happy.zip --json
+# 仅用审计 ZIP 的另一进程复核（当前 14/14）
+make audit-review
+```
+
+详见 [`deliverables/audits/README.md`](deliverables/audits/README.md) 与
+[`deliverables/audits/reviews/AUDIT_EXTERNAL_REVIEW.md`](deliverables/audits/reviews/AUDIT_EXTERNAL_REVIEW.md)。
+
 ## 目录边界
 
 ```text

@@ -1,0 +1,12 @@
+{
+  "schema": "archive-coop-envelope/1",
+  "algorithm": "Ed25519",
+  "key_id": "cashier-2026",
+  "data": {
+    "type": "cashier-retention-policy",
+    "issued_at": "2026-11-27T08:00:00Z",
+    "retention_days": 90,
+    "description": "出纳实际退款保留期 90 天。"
+  },
+  "signature_b64": "RuMipixU5VQa08QJjkueVuz3cw5VR9miEH83HpmJE5mV5qP4NrUDlvswYjpY1hOIPM2UrBmw9TqJ5JPI5CAMDg=="
+}

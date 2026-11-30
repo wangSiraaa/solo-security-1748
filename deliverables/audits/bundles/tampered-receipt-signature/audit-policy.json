@@ -1,0 +1,55 @@
+{
+  "schema": "archive-coop-envelope/1",
+  "algorithm": "Ed25519",
+  "key_id": "audit-governance-2026",
+  "data": {
+    "type": "audit-policy",
+    "schema": "audit-policy-data/1",
+    "policy_id": "AUDIT-POLICY-2026-11",
+    "generated_at": "2026-11-27T08:00:00Z",
+    "simulated": true,
+    "refund_retention_days": 90,
+    "rules": {
+      "receipts_are_indivisible": true,
+      "one_receipt_one_assignment": true,
+      "settled_orders_must_be_exactly_covered": true,
+      "surplus_receipts_may_be_held": true,
+      "cross_library_copy_is_same_money": true,
+      "only_must_receipts_are_refundable": true,
+      "hash_algorithm": "sha-256"
+    },
+    "authorities": {
+      "audit-governance-2026": {
+        "role": "audit-policy-governance-key",
+        "valid_from": "2026-01-01T00:00:00Z",
+        "trust_not_after": null
+      },
+      "merchant-book-2023": {
+        "role": "stamped-subscription-ledger",
+        "valid_from": "2023-01-01T00:00:00Z",
+        "trust_not_after": "2026-11-20T23:59:59Z"
+      },
+      "payment-clerk-2026": {
+        "role": "actual-payment-receipt-clerk",
+        "valid_from": "2025-01-01T00:00:00Z",
+        "trust_not_after": null
+      },
+      "relay-library-2026": {
+        "role": "cross-library-re-storage-relay",
+        "valid_from": "2025-01-01T00:00:00Z",
+        "trust_not_after": null
+      },
+      "remote-auditor-2026": {
+        "role": "remote-reconciliation-auditor",
+        "valid_from": "2025-01-01T00:00:00Z",
+        "trust_not_after": null
+      },
+      "cashier-2026": {
+        "role": "refund-cashier",
+        "valid_from": "2025-01-01T00:00:00Z",
+        "trust_not_after": null
+      }
+    }
+  },
+  "signature_b64": "jQ2+8Imaq3YOVqgG37JB6zGFdg08wjpLyQQ+Pvbz3+bHnDHyHvjb9jNi5JowRHNpTFVtu0GN3lTAWFBpccnNAA=="
+}

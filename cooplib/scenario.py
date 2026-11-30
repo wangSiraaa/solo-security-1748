@@ -119,6 +119,15 @@ def clean_generated() -> None:
         if d.exists():
             shutil.rmtree(d)
         d.mkdir(parents=True, exist_ok=True)
+    # Subscription-payment audit line has its own output/cashier directories.
+    from .audit import AUDIT_DIR, CASHIER_PRIVATE
+    if AUDIT_DIR.exists():
+        shutil.rmtree(AUDIT_DIR)
+    if CASHIER_PRIVATE.exists():
+        shutil.rmtree(CASHIER_PRIVATE)
+    audit_policy = DELIVERABLES / "audit-policy.json"
+    if audit_policy.exists():
+        audit_policy.unlink()
     for name in ("clock.txt", "admin-token", "server-endpoint.json",
                  "online-flow-endpoint.json", "online-flow-result.json",
                  "online-flow-server.log"):
@@ -677,6 +686,9 @@ def build_all(clean: bool = True) -> dict[str, Any]:
     closed = build_registry_closed_variant()
     qixia_closed = build_qixia_registry_closed_variant()
     statement_only = build_registry_statement_only()
+    # Second business line: subscription-payment audit and cashier refunds.
+    from .audit_scenario import build_audit_all
+    audit_paths = build_audit_all()
     publish_permissions()
     return {
         "qixia_timely": qixia_ok,
@@ -690,4 +702,5 @@ def build_all(clean: bool = True) -> dict[str, Any]:
         "registry_closed": closed,
         "qixia_registry_closed": qixia_closed,
         "statement_only": statement_only,
+        "audit": audit_paths,
     }

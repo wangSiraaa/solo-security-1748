@@ -1,0 +1,19 @@
+{
+  "schema": "archive-coop-envelope/1",
+  "algorithm": "Ed25519",
+  "key_id": "payment-clerk-2026",
+  "data": {
+    "type": "payment-receipt",
+    "receipt_id": "u",
+    "payer": "李四",
+    "amount": 5,
+    "currency": "CNY",
+    "receipt_date": "2026-05-05",
+    "eligible_order_ids": [
+      "M"
+    ],
+    "source_library": "总馆",
+    "issued_at": "2026-10-08T10:00:00Z"
+  },
+  "signature_b64": "5PvQzBj7qVrEqagnTl15PyCqyzXwyFEeBeb2tYl2kVX7DaTehKcC64wNXToxUimBSMUSDTD7jXcOtsJhui3dCg=="
+}

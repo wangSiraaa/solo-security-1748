@@ -7,8 +7,8 @@
   "report": {
     "ok": false,
     "summary": "NOT VERIFIED (1 failure(s)); first break is migration-2026.",
-    "bundle": "/tmp/external-review-07-qixia-stamp-after-trust-end-np49jacu/qixia-post-trust-stamp",
-    "reader_original": "/tmp/external-review-07-qixia-stamp-after-trust-end-np49jacu/qixia-post-trust-stamp/originals/QIXIA-KAO-v3.txt",
+    "bundle": "/tmp/external-review-07-qixia-stamp-after-trust-end-5g_dyy12/qixia-post-trust-stamp",
+    "reader_original": "/tmp/external-review-07-qixia-stamp-after-trust-end-5g_dyy12/qixia-post-trust-stamp/originals/QIXIA-KAO-v3.txt",
     "verifier_now": "2026-11-27T09:00:00Z",
     "earliest_admissible_anchor": {
       "artifact_id": "crosscheck-2025",

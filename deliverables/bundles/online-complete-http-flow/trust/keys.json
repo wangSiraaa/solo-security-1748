@@ -4,5 +4,11 @@
   "new-witness-2026": "new-witness-2026.pub.pem",
   "registry-2026": "registry-2026.pub.pem",
   "clerk-li-2025": "clerk-li-2025.pub.pem",
-  "owner-qixia": "owner-qixia.pub.pem"
+  "owner-qixia": "owner-qixia.pub.pem",
+  "audit-governance-2026": "audit-governance-2026.pub.pem",
+  "merchant-book-2023": "merchant-book-2023.pub.pem",
+  "payment-clerk-2026": "payment-clerk-2026.pub.pem",
+  "relay-library-2026": "relay-library-2026.pub.pem",
+  "remote-auditor-2026": "remote-auditor-2026.pub.pem",
+  "cashier-2026": "cashier-2026.pub.pem"
 }

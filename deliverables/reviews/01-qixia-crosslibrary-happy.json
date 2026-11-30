@@ -7,8 +7,8 @@
   "report": {
     "ok": true,
     "summary": "VERIFIED: exact reader bytes match the old receipt; original-time checks and a timely successor-witness bridge validate the complete witness history offline.",
-    "bundle": "/tmp/external-review-01-qixia-crosslibrary-happy-v_wbrg9o/qixia-crosslibrary",
-    "reader_original": "/tmp/external-review-01-qixia-crosslibrary-happy-v_wbrg9o/qixia-crosslibrary/originals/QIXIA-KAO-v3.txt",
+    "bundle": "/tmp/external-review-01-qixia-crosslibrary-happy-cc9imjg8/qixia-crosslibrary",
+    "reader_original": "/tmp/external-review-01-qixia-crosslibrary-happy-cc9imjg8/qixia-crosslibrary/originals/QIXIA-KAO-v3.txt",
     "verifier_now": "2026-11-27T09:00:00Z",
     "earliest_admissible_anchor": {
       "artifact_id": "crosscheck-2025",

@@ -1,0 +1,147 @@
+{
+  "schema": "audit-bundle-manifest/1",
+  "case_id": "AUDIT-REFUND-LIFECYCLE-Z",
+  "title": "异馆 z 包验明并入后，x 不再必属 A",
+  "simulated": true,
+  "policy": "audit-policy.json",
+  "trust_dir": "trust",
+  "artifacts": [
+    {
+      "id": "ledger",
+      "path": "ledger/ledger.json",
+      "kind": "ledger"
+    },
+    {
+      "id": "order:A",
+      "path": "orders/A.json",
+      "kind": "order"
+    },
+    {
+      "id": "order:B",
+      "path": "orders/B.json",
+      "kind": "order"
+    },
+    {
+      "id": "receipt:x",
+      "path": "receipts/x.json",
+      "kind": "receipt"
+    },
+    {
+      "id": "receipt:y",
+      "path": "receipts/y.json",
+      "kind": "receipt"
+    },
+    {
+      "id": "receipt:g",
+      "path": "receipts/g.json",
+      "kind": "receipt"
+    },
+    {
+      "id": "order:W",
+      "path": "orders/W.json",
+      "kind": "order"
+    },
+    {
+      "id": "receipt:w",
+      "path": "receipts/w.json",
+      "kind": "receipt"
+    },
+    {
+      "id": "order:P",
+      "path": "orders/P.json",
+      "kind": "order"
+    },
+    {
+      "id": "receipt:p1",
+      "path": "receipts/p1.json",
+      "kind": "receipt"
+    },
+    {
+      "id": "receipt:p2",
+      "path": "receipts/p2.json",
+      "kind": "receipt"
+    },
+    {
+      "id": "receipt:q",
+      "path": "receipts/q.json",
+      "kind": "receipt"
+    },
+    {
+      "id": "order:M",
+      "path": "orders/M.json",
+      "kind": "order"
+    },
+    {
+      "id": "receipt:m",
+      "path": "receipts/m.json",
+      "kind": "receipt"
+    },
+    {
+      "id": "receipt:u",
+      "path": "receipts/u.json",
+      "kind": "receipt"
+    },
+    {
+      "id": "order:G",
+      "path": "orders/G.json",
+      "kind": "order"
+    },
+    {
+      "id": "receipt:g2",
+      "path": "receipts/g2.json",
+      "kind": "receipt"
+    },
+    {
+      "id": "order:N",
+      "path": "orders/N.json",
+      "kind": "order"
+    },
+    {
+      "id": "receipt:v",
+      "path": "receipts/v.json",
+      "kind": "receipt"
+    },
+    {
+      "id": "amendment:N:reopen",
+      "path": "amendments/amendment-N-01.json",
+      "kind": "amendment"
+    },
+    {
+      "id": "receipt:z",
+      "path": "receipts/z.json",
+      "kind": "receipt"
+    },
+    {
+      "id": "copy:COPY-z",
+      "path": "copies/COPY-z.json",
+      "kind": "copy"
+    }
+  ],
+  "order_ids": [
+    "A",
+    "B",
+    "W",
+    "P",
+    "M",
+    "G",
+    "N"
+  ],
+  "receipt_ids": [
+    "x",
+    "y",
+    "g",
+    "w",
+    "p1",
+    "p2",
+    "q",
+    "m",
+    "u",
+    "g2",
+    "v",
+    "z"
+  ],
+  "refund_request": {
+    "order_id": "A",
+    "payer": "张三"
+  }
+}

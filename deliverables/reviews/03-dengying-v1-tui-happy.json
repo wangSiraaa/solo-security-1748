@@ -7,8 +7,8 @@
   "report": {
     "ok": true,
     "summary": "VERIFIED: signatures, digest bindings, sequence, and renewal links are intact.",
-    "bundle": "/tmp/external-review-03-dengying-v1-tui-happy-oqm4f5za/dengying-registry-timely",
-    "reader_original": "/tmp/external-review-03-dengying-v1-tui-happy-oqm4f5za/reader-brought-by-foreign-process/DENG-YING-v1-tui.txt",
+    "bundle": "/tmp/external-review-03-dengying-v1-tui-happy-_eiit49h/dengying-registry-timely",
+    "reader_original": "/tmp/external-review-03-dengying-v1-tui-happy-_eiit49h/reader-brought-by-foreign-process/DENG-YING-v1-tui.txt",
     "verifier_now": "2026-11-27T09:00:00Z",
     "earliest_admissible_anchor": {
       "artifact_id": "crosscheck-2025",

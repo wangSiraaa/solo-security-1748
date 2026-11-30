@@ -1,0 +1,41 @@
+{
+  "schema": "audit-bundle-manifest/1",
+  "case_id": "AUDIT-DISPUTE-UNCOVERABLE",
+  "title": "整单 5 仅有两张 3，无法恰好凑足，须先出争议件",
+  "simulated": true,
+  "policy": "audit-policy.json",
+  "trust_dir": "trust",
+  "artifacts": [
+    {
+      "id": "ledger",
+      "path": "ledger/ledger.json",
+      "kind": "ledger"
+    },
+    {
+      "id": "order:D",
+      "path": "orders/D.json",
+      "kind": "order"
+    },
+    {
+      "id": "receipt:s1",
+      "path": "receipts/s1.json",
+      "kind": "receipt"
+    },
+    {
+      "id": "receipt:s2",
+      "path": "receipts/s2.json",
+      "kind": "receipt"
+    }
+  ],
+  "order_ids": [
+    "D"
+  ],
+  "receipt_ids": [
+    "s1",
+    "s2"
+  ],
+  "refund_request": {
+    "order_id": "D",
+    "payer": "李四"
+  }
+}

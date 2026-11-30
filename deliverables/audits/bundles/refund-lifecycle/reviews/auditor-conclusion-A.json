@@ -1,0 +1,211 @@
+{
+  "schema": "archive-coop-envelope/1",
+  "algorithm": "Ed25519",
+  "key_id": "remote-auditor-2026",
+  "data": {
+    "type": "audit-conclusion",
+    "conclusion_id": "AUDIT-AUDIT-REFUND-LIFECYCLE-A-2026-11-27",
+    "issued_at": "2026-11-27T08:00:00Z",
+    "auditor": "remote-auditor-2026",
+    "case_id": "AUDIT-REFUND-LIFECYCLE",
+    "ledger_envelope_sha256": "f00cc76b33727f16fada6804066ce266568fbb37b410ab28df202b8875b4f425",
+    "refund_request": {
+      "order_id": "A",
+      "payer": "张三"
+    },
+    "result": {
+      "feasible": true,
+      "reason_code": null,
+      "reason": null,
+      "settled_order_ids": [
+        "A",
+        "B",
+        "G",
+        "M",
+        "P",
+        "W"
+      ],
+      "feasible_reconciliation_count": 2,
+      "solutions_truncated": false,
+      "must_receipts": [
+        "x"
+      ],
+      "possible_receipts": [],
+      "never_receipts": [
+        {
+          "receipt_id": "g",
+          "reason_code": "receipt-outside-order-window",
+          "reason": "实收条 g 日期 2026-11-12 落在订单 A 的可用日期窗 2026-09-01..2026-10-31 之外。",
+          "detail": {
+            "receipt_date": "2026-11-12",
+            "payable_from": "2026-09-01",
+            "payable_to": "2026-10-31"
+          }
+        },
+        {
+          "receipt_id": "g2",
+          "reason_code": "receipt-not-eligible-for-order",
+          "reason": "实收条 g2 的可归订单集合为 ['G']，不含订单 A。",
+          "detail": {
+            "eligible_order_ids": [
+              "G"
+            ]
+          }
+        },
+        {
+          "receipt_id": "m",
+          "reason_code": "receipt-not-eligible-for-order",
+          "reason": "实收条 m 的可归订单集合为 ['M']，不含订单 A。",
+          "detail": {
+            "eligible_order_ids": [
+              "M"
+            ]
+          }
+        },
+        {
+          "receipt_id": "p1",
+          "reason_code": "receipt-not-eligible-for-order",
+          "reason": "实收条 p1 的可归订单集合为 ['P']，不含订单 A。",
+          "detail": {
+            "eligible_order_ids": [
+              "P"
+            ]
+          }
+        },
+        {
+          "receipt_id": "p2",
+          "reason_code": "receipt-not-eligible-for-order",
+          "reason": "实收条 p2 的可归订单集合为 ['P']，不含订单 A。",
+          "detail": {
+            "eligible_order_ids": [
+              "P"
+            ]
+          }
+        },
+        {
+          "receipt_id": "q",
+          "reason_code": "forced-assignment-breaks-exact-cover",
+          "reason": "若把 q 强行归入 A，整单恰好凑足约束被破坏，不存在满足该归法的完整对账。",
+          "detail": {
+            "pinned_receipt": "q",
+            "target_order": "A",
+            "orders_without_exact_cover": [
+              {
+                "order_id": "A",
+                "amount_due": 5,
+                "remaining_goal_after_pin": 3,
+                "available_receipt_amounts": [
+                  5,
+                  5
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "receipt_id": "u",
+          "reason_code": "receipt-not-eligible-for-order",
+          "reason": "实收条 u 的可归订单集合为 ['M']，不含订单 A。",
+          "detail": {
+            "eligible_order_ids": [
+              "M"
+            ]
+          }
+        },
+        {
+          "receipt_id": "v",
+          "reason_code": "receipt-not-eligible-for-order",
+          "reason": "实收条 v 的可归订单集合为 ['N']，不含订单 A。",
+          "detail": {
+            "eligible_order_ids": [
+              "N"
+            ]
+          }
+        },
+        {
+          "receipt_id": "w",
+          "reason_code": "receipt-not-eligible-for-order",
+          "reason": "实收条 w 的可归订单集合为 ['W']，不含订单 A。",
+          "detail": {
+            "eligible_order_ids": [
+              "W"
+            ]
+          }
+        },
+        {
+          "receipt_id": "y",
+          "reason_code": "forced-assignment-breaks-exact-cover",
+          "reason": "若把 y 强行归入 A，整单恰好凑足约束被破坏，不存在满足该归法的完整对账。",
+          "detail": {
+            "pinned_receipt": "y",
+            "target_order": "A",
+            "orders_without_exact_cover": [
+              {
+                "order_id": "B",
+                "amount_due": 5,
+                "remaining_goal_after_pin": 5,
+                "available_receipt_amounts": []
+              }
+            ]
+          }
+        }
+      ],
+      "example_reconciliation": {
+        "assignment": {
+          "g": "HELD",
+          "g2": "G",
+          "m": "M",
+          "p1": "HELD",
+          "p2": "P",
+          "q": "HELD",
+          "u": "HELD",
+          "v": "HELD",
+          "w": "W",
+          "x": "A",
+          "y": "B"
+        },
+        "order_covers": {
+          "A": [
+            "x"
+          ],
+          "B": [
+            "y"
+          ],
+          "G": [
+            "g2"
+          ],
+          "M": [
+            "m"
+          ],
+          "N": [],
+          "P": [
+            "p2"
+          ],
+          "W": [
+            "w"
+          ]
+        },
+        "order_sums": {
+          "A": 5,
+          "B": 5,
+          "W": 5,
+          "P": 5,
+          "M": 5,
+          "G": 5,
+          "N": 0
+        },
+        "held_receipts": [
+          "g",
+          "p1",
+          "q",
+          "u",
+          "v"
+        ],
+        "exact_cover_holds": true
+      },
+      "input_digest": "1fc4aeb14d18cf309d0a710f2bf3609fda2b394ab35362db50a262656b98bff9",
+      "cross_library_copies": []
+    }
+  },
+  "signature_b64": "IbxNcoSYWCFul1JSnHJpBKYN+rg2eHnF9wmEeEdChXHsOi0OT7q46yMCNcuMBUyO4wdZlmqTmjLE4bSVh/1pDg=="
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "archive-coop-envelope/1",
+  "algorithm": "Ed25519",
+  "key_id": "relay-library-2026",
+  "data": {
+    "type": "payment-receipt-copy",
+    "copy_id": "COPY-z",
+    "holding_library": "城东分馆",
+    "issued_at": "2026-10-12T11:00:00Z",
+    "original_receipt": {
+      "artifact_id": "receipt:z",
+      "envelope_sha256": "a7761ca9f2be277701422087bbdde05082d7c11ac6ef27cf3ffea11180c5a11f"
+    },
+    "restated": {
+      "receipt_id": "z",
+      "payer": "张三",
+      "amount": 5,
+      "currency": "CNY",
+      "receipt_date": "2026-10-11",
+      "eligible_order_ids": [
+        "A"
+      ],
+      "source_library": "城东分馆"
+    }
+  },
+  "signature_b64": "eiO0oc9cRIqU/i++mNszbpRS58EEki3my+05dPfE6kI1MW4iVEG/N98+HWVLdQYbSr9oewcUua7LwtF2MElXDw=="
+}

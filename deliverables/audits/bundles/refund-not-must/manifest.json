@@ -1,0 +1,37 @@
+{
+  "schema": "audit-bundle-manifest/1",
+  "case_id": "AUDIT-REFUND-NOT-MUST",
+  "title": "审计结论变更后该条不再必属原单，出纳须停止新增退款",
+  "simulated": true,
+  "policy": "audit-policy.json",
+  "trust_dir": "trust",
+  "artifacts": [
+    {
+      "id": "ledger",
+      "path": "ledger/ledger.json",
+      "kind": "ledger"
+    },
+    {
+      "id": "order:R",
+      "path": "orders/R.json",
+      "kind": "order"
+    },
+    {
+      "id": "receipt:m1",
+      "path": "receipts/m1.json",
+      "kind": "receipt"
+    },
+    {
+      "id": "receipt:m2",
+      "path": "receipts/m2.json",
+      "kind": "receipt"
+    }
+  ],
+  "order_ids": [
+    "R"
+  ],
+  "receipt_ids": [
+    "m1",
+    "m2"
+  ]
+}

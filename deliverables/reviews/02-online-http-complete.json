@@ -7,8 +7,8 @@
   "report": {
     "ok": true,
     "summary": "VERIFIED: exact reader bytes match the old receipt; original-time checks and a timely successor-witness bridge validate the complete witness history offline.",
-    "bundle": "/tmp/external-review-02-online-http-complete-ivv5cbup/online-complete-http-flow",
-    "reader_original": "/tmp/external-review-02-online-http-complete-ivv5cbup/online-complete-http-flow/originals/ONLINE-OK-1.txt",
+    "bundle": "/tmp/external-review-02-online-http-complete-gnij09lo/online-complete-http-flow",
+    "reader_original": "/tmp/external-review-02-online-http-complete-gnij09lo/online-complete-http-flow/originals/ONLINE-OK-1.txt",
     "verifier_now": "2026-11-27T09:00:00Z",
     "earliest_admissible_anchor": {
       "artifact_id": "crosscheck",
@@ -28,7 +28,7 @@
       {
         "id": "trust-anchor-fingerprint",
         "status": "pass",
-        "message": "6 pinned public key(s) match anchors.json; the anchor file itself must still be distributed out of band"
+        "message": "12 pinned public key(s) match anchors.json; the anchor file itself must still be distributed out of band"
       },
       {
         "id": "original-hash",

@@ -1,0 +1,7 @@
+{
+  "receipt_id": "m1",
+  "order_id": "R",
+  "payer": "张三",
+  "requested_amount": 3,
+  "now": "2026-11-27T08:00:00Z"
+}

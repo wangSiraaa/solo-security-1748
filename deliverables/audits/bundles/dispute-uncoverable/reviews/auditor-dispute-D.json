@@ -1,0 +1,40 @@
+{
+  "schema": "archive-coop-envelope/1",
+  "algorithm": "Ed25519",
+  "key_id": "remote-auditor-2026",
+  "data": {
+    "type": "audit-dispute",
+    "dispute_id": "AUDIT-AUDIT-DISPUTE-UNCOVERABLE-D-2026-11-27",
+    "issued_at": "2026-11-27T08:00:00Z",
+    "auditor": "remote-auditor-2026",
+    "case_id": "AUDIT-DISPUTE-UNCOVERABLE",
+    "ledger_envelope_sha256": "d3010053043a17c145cf479755b376c32733b44114a09fb4e298169889db499c",
+    "refund_request": {
+      "order_id": "D",
+      "payer": "李四"
+    },
+    "result": {
+      "feasible": false,
+      "reason_code": "no-feasible-reconciliation",
+      "reason": "不存在任何可行对账：至少一笔已声明结清订单无法由其可用实收条恰好凑足。",
+      "disputed_orders": [
+        {
+          "order_id": "D",
+          "amount_due": 5,
+          "admissible_receipt_amounts": [
+            3,
+            3
+          ],
+          "reason_code": "order-uncoverable"
+        }
+      ],
+      "settled_order_ids": [
+        "D"
+      ],
+      "solutions": [],
+      "input_digest": "b60729e04f3812ead6c369c5b8143fa276d727c2f776fea3b967dcf5e2229638",
+      "cross_library_copies": []
+    }
+  },
+  "signature_b64": "zd/NWckRhkSjcknLf/68MkyCeg6c7LDnkFYZaILOkJneIcj/G1QEFTBe6fWUgSPriBjAMovO9N1VluSh0sggAA=="
+}

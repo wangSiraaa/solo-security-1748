@@ -7,8 +7,8 @@
   "report": {
     "ok": true,
     "summary": "VERIFIED: signatures, digest bindings, sequence, and renewal links are intact.",
-    "bundle": "/tmp/external-review-08-registry-closed-history-still-verifies-ivr6eque/dengying-registry-closed",
-    "reader_original": "/tmp/external-review-08-registry-closed-history-still-verifies-ivr6eque/reader-brought-by-foreign-process/DENG-YING-v1-tui.txt",
+    "bundle": "/tmp/external-review-08-registry-closed-history-still-verifies-g0z_f891/dengying-registry-closed",
+    "reader_original": "/tmp/external-review-08-registry-closed-history-still-verifies-g0z_f891/reader-brought-by-foreign-process/DENG-YING-v1-tui.txt",
     "verifier_now": "2026-11-27T09:00:00Z",
     "earliest_admissible_anchor": {
       "artifact_id": "crosscheck-2025",

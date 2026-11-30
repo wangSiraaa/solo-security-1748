@@ -1,4 +1,4 @@
-.PHONY: all demo build online review mutation verify clean
+.PHONY: all demo build online review mutation verify audit-review audit-demo clean
 
 all: demo
 
@@ -18,6 +18,13 @@ review:
 mutation:
 	python3 scripts/mutation_sequence.py
 
+audit-review:
+	python3 scripts/audit_external_review.py
+
+audit-demo: audit-review
+	@echo "Subscription-payment audit bundles are under deliverables/audits/bundles/"
+	@echo "Independent verifier: deliverables/audit_independent.py"
+
 verify:
 	@test -n "$(BUNDLE)" || (echo "usage: make verify BUNDLE=path [ORIGINAL=path]"; exit 2)
 	./verify_independent.py "$(BUNDLE)" $(if $(ORIGINAL),--original "$(ORIGINAL)",)
@@ -25,3 +32,4 @@ verify:
 clean:
 	rm -rf cabinet/private/keys cabinet/private/originals cabinet/private/witness-log
 	rm -rf deliverables/bundles/* deliverables/reader-originals/* deliverables/trust/*
+	rm -rf deliverables/audits cabinet/private/cashier deliverables/audit-policy.json

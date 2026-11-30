@@ -1,0 +1,130 @@
+{
+  "schema": "archive-coop-envelope/1",
+  "algorithm": "Ed25519",
+  "key_id": "remote-auditor-2026",
+  "data": {
+    "type": "audit-conclusion",
+    "conclusion_id": "AUDIT-AUDIT-REFUND-NOT-MUST-R-2026-11-27",
+    "issued_at": "2026-11-27T08:00:00Z",
+    "auditor": "remote-auditor-2026",
+    "case_id": "AUDIT-REFUND-NOT-MUST",
+    "ledger_envelope_sha256": "6d5152ec266e428850ac7db9373cb2508accf69acfe0d887dc8d2cad90d383f5",
+    "refund_request": {
+      "order_id": "R",
+      "payer": "张三"
+    },
+    "result": {
+      "feasible": true,
+      "reason_code": null,
+      "reason": null,
+      "settled_order_ids": [
+        "R"
+      ],
+      "feasible_reconciliation_count": 2,
+      "solutions_truncated": false,
+      "must_receipts": [],
+      "possible_receipts": [
+        {
+          "receipt_id": "m1",
+          "reconciliation_assigning_to_order": {
+            "assignment": {
+              "m1": "R",
+              "m2": "HELD"
+            },
+            "order_covers": {
+              "R": [
+                "m1"
+              ]
+            },
+            "order_sums": {
+              "R": 5
+            },
+            "held_receipts": [
+              "m2"
+            ],
+            "exact_cover_holds": true
+          },
+          "reconciliation_not_assigning_to_order": {
+            "assignment": {
+              "m1": "HELD",
+              "m2": "R"
+            },
+            "order_covers": {
+              "R": [
+                "m2"
+              ]
+            },
+            "order_sums": {
+              "R": 5
+            },
+            "held_receipts": [
+              "m1"
+            ],
+            "exact_cover_holds": true
+          }
+        },
+        {
+          "receipt_id": "m2",
+          "reconciliation_assigning_to_order": {
+            "assignment": {
+              "m1": "HELD",
+              "m2": "R"
+            },
+            "order_covers": {
+              "R": [
+                "m2"
+              ]
+            },
+            "order_sums": {
+              "R": 5
+            },
+            "held_receipts": [
+              "m1"
+            ],
+            "exact_cover_holds": true
+          },
+          "reconciliation_not_assigning_to_order": {
+            "assignment": {
+              "m1": "R",
+              "m2": "HELD"
+            },
+            "order_covers": {
+              "R": [
+                "m1"
+              ]
+            },
+            "order_sums": {
+              "R": 5
+            },
+            "held_receipts": [
+              "m2"
+            ],
+            "exact_cover_holds": true
+          }
+        }
+      ],
+      "never_receipts": [],
+      "example_reconciliation": {
+        "assignment": {
+          "m1": "HELD",
+          "m2": "R"
+        },
+        "order_covers": {
+          "R": [
+            "m2"
+          ]
+        },
+        "order_sums": {
+          "R": 5
+        },
+        "held_receipts": [
+          "m1"
+        ],
+        "exact_cover_holds": true
+      },
+      "input_digest": "326b771529ccd4d2185c4bf41f010946b53d28bd8eb695b5fe45cc82b2acf220",
+      "cross_library_copies": []
+    }
+  },
+  "signature_b64": "t6QRTjz5EIS3E03JFREGLBTPrDvimH4ObQFtomNyFlFfsCSELdmMsdVY8yi8Rmg372b3L8GShx/GVZuIEzWrAQ=="
+}

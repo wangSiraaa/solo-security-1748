@@ -1,0 +1,16 @@
+{
+  "schema": "archive-coop-envelope/1",
+  "algorithm": "Ed25519",
+  "key_id": "merchant-book-2023",
+  "data": {
+    "type": "subscription-order",
+    "order_id": "C",
+    "amount_due": 8,
+    "currency": "CNY",
+    "payable_from": "2026-01-01",
+    "payable_to": "2026-12-31",
+    "declared_settled": true,
+    "issued_at": "2026-10-05T09:00:00Z"
+  },
+  "signature_b64": "nkJuzWcR3jh9C7La362pgvuxwU9W1HTbmTfAQhTe1l1iiwIS0xoxKCo7ePYfcSq+Sp7fAYxlT22Z5VxQ2w+QBQ=="
+}

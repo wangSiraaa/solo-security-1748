@@ -1,0 +1,49 @@
+{
+  "schema": "archive-coop-envelope/1",
+  "algorithm": "Ed25519",
+  "key_id": "merchant-book-2023",
+  "data": {
+    "type": "subscription-ledger",
+    "ledger_id": "LEDGER-AUDIT-REFUND-LIFECYCLE-Z",
+    "version": 1,
+    "issued_at": "2026-10-06T09:00:00Z",
+    "orders": [
+      {
+        "artifact_id": "order:A",
+        "envelope_sha256": "c739952b34e3751c229856eb51b37b856852f2e8b6f6d6fc51f86b399ddbb4c1",
+        "order_id": "A"
+      },
+      {
+        "artifact_id": "order:B",
+        "envelope_sha256": "13214322c4a6b1cdfc99afb6850f93f16979b6332ab026e112809a031aa2be2f",
+        "order_id": "B"
+      },
+      {
+        "artifact_id": "order:W",
+        "envelope_sha256": "aa1f9a25cb6ad2e4f71b21d773d942548a9a0e23dfd99382379628c01e7903a6",
+        "order_id": "W"
+      },
+      {
+        "artifact_id": "order:P",
+        "envelope_sha256": "7370c1867b359621a830cc4ad64293943616dc2c947bd14f0f9be999e2103982",
+        "order_id": "P"
+      },
+      {
+        "artifact_id": "order:M",
+        "envelope_sha256": "01cc694aafd42e854ad28434f98b625f71aff3f4a8dc6805180f16ad3fba8a42",
+        "order_id": "M"
+      },
+      {
+        "artifact_id": "order:G",
+        "envelope_sha256": "05fd77e88a4fe15c7873fc5e11504fe999a78c44c3b79fb62a9b28314ce0e99f",
+        "order_id": "G"
+      },
+      {
+        "artifact_id": "order:N",
+        "envelope_sha256": "f61741f9fd248d0fdc2d5d5aec141d92d5676426636c7747849f54dc59bcefe0",
+        "order_id": "N"
+      }
+    ]
+  },
+  "signature_b64": "HSDLyVqCCqPOTJWF1hHKBt9De0zhEX+VXm/jwk+SHgQZukNuoGQ2Ayzzzz5By6gwnQroa7UsSqjpVKgoI/sfCw=="
+}

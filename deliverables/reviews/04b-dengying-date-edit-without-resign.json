@@ -7,8 +7,8 @@
   "report": {
     "ok": false,
     "summary": "NOT VERIFIED (2 failure(s)); first break is renewal-4.",
-    "bundle": "/tmp/external-review-04b-dengying-date-edit-without-resign-c4oc9rff/dengying-renewal-date-edited-no-resign",
-    "reader_original": "/tmp/external-review-04b-dengying-date-edit-without-resign-c4oc9rff/reader-brought-by-foreign-process/DENG-YING-v1-tui.txt",
+    "bundle": "/tmp/external-review-04b-dengying-date-edit-without-resign-kq1s5xwj/dengying-renewal-date-edited-no-resign",
+    "reader_original": "/tmp/external-review-04b-dengying-date-edit-without-resign-kq1s5xwj/reader-brought-by-foreign-process/DENG-YING-v1-tui.txt",
     "verifier_now": "2026-11-27T09:00:00Z",
     "earliest_admissible_anchor": {
       "artifact_id": "crosscheck-2025",

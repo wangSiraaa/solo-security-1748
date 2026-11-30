@@ -1,0 +1,115 @@
+{
+  "passed": 14,
+  "total": 14,
+  "results": [
+    {
+      "case": "10-refund-lifecycle-order-A",
+      "zip": "refund-lifecycle.zip",
+      "passed": true,
+      "exit_code": 0,
+      "failures": [],
+      "summary": "可行对账 2 种；必属=['x']。"
+    },
+    {
+      "case": "11-refund-lifecycle-order-P-possible",
+      "zip": "refund-lifecycle.zip",
+      "passed": true,
+      "exit_code": 0,
+      "failures": [],
+      "summary": "可行对账 2 种；必属=[]。"
+    },
+    {
+      "case": "12-z-arrived-x-no-longer-must",
+      "zip": "refund-lifecycle-z-arrived.zip",
+      "passed": true,
+      "exit_code": 0,
+      "failures": [],
+      "summary": "可行对账 4 种；必属=[]。"
+    },
+    {
+      "case": "13-multi-cover-exact-sum",
+      "zip": "multi-cover.zip",
+      "passed": true,
+      "exit_code": 0,
+      "failures": [],
+      "summary": "可行对账 1 种；必属=['r3', 'r5']。"
+    },
+    {
+      "case": "14-dispute-no-feasible-reconciliation",
+      "zip": "dispute-uncoverable.zip",
+      "passed": true,
+      "exit_code": 2,
+      "failures": [],
+      "summary": "无可行对账，应出具争议件。"
+    },
+    {
+      "case": "15-tampered-receipt-signature",
+      "zip": "tampered-receipt-signature.zip",
+      "passed": true,
+      "exit_code": 2,
+      "failures": [],
+      "summary": "来源版本核验未全部通过；按规程先出争议件，不得出具退款结论。"
+    },
+    {
+      "case": "16-tampered-copy-hash",
+      "zip": "tampered-copy-hash.zip",
+      "passed": true,
+      "exit_code": 2,
+      "failures": [],
+      "summary": "来源版本核验未全部通过；按规程先出争议件，不得出具退款结论。"
+    },
+    {
+      "case": "17-tampered-duplicate-receipt-id",
+      "zip": "tampered-duplicate-receipt-id.zip",
+      "passed": true,
+      "exit_code": 2,
+      "failures": [],
+      "summary": "来源版本核验未全部通过；按规程先出争议件，不得出具退款结论。"
+    },
+    {
+      "case": "20-refund-happy-partial-counter",
+      "zip": "refund-happy.zip",
+      "passed": true,
+      "exit_code": 0,
+      "failures": [],
+      "summary": "准予退款。"
+    },
+    {
+      "case": "21-refund-retention-expired",
+      "zip": "refund-retention-expired.zip",
+      "passed": true,
+      "exit_code": 2,
+      "failures": [],
+      "summary": "拒绝退款：gate-retention"
+    },
+    {
+      "case": "22-refund-not-must-after-new-evidence",
+      "zip": "refund-not-must.zip",
+      "passed": true,
+      "exit_code": 2,
+      "failures": [],
+      "summary": "拒绝退款：gate-must-receipt"
+    },
+    {
+      "case": "30-operator-import-cross-library",
+      "passed": true,
+      "exit_code": 2,
+      "failures": [],
+      "summary": "可行对账 4 种；必属=[]。"
+    },
+    {
+      "case": "31-operator-add-small-receipt-held",
+      "passed": true,
+      "exit_code": 2,
+      "failures": [],
+      "summary": "可行对账 1 种；必属=['r3', 'r5']。"
+    },
+    {
+      "case": "32-operator-reopen-withdraws-cover-duty",
+      "passed": true,
+      "exit_code": 2,
+      "failures": [],
+      "summary": "可行对账 1 种；必属=[]。"
+    }
+  ]
+}

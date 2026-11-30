@@ -7,7 +7,7 @@
   "report": {
     "ok": false,
     "summary": "NOT VERIFIED: registry's current statement alone cannot re-prove prior witnessing; original point-in-time credentials are required.",
-    "bundle": "/tmp/external-review-09-registry-today-statement-only-8nyxzgsj/registry-statement-only",
+    "bundle": "/tmp/external-review-09-registry-today-statement-only-pvtdu_ec/registry-statement-only",
     "reader_original": null,
     "verifier_now": "2026-11-27T09:00:00Z",
     "earliest_admissible_anchor": {

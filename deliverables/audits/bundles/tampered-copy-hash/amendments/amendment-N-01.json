@@ -1,0 +1,15 @@
+{
+  "schema": "archive-coop-envelope/1",
+  "algorithm": "Ed25519",
+  "key_id": "merchant-book-2023",
+  "data": {
+    "type": "order-amendment",
+    "amendment_id": "AMEND-N-reopen",
+    "order_id": "N",
+    "action": "reopen",
+    "declared_settled": false,
+    "reason": "窗口内无在窗实收条，商户重开该单继续征订，结清义务撤销。",
+    "issued_at": "2026-11-18T09:00:00Z"
+  },
+  "signature_b64": "ogCGUpA99LsZQfOdfa0DNtgxEbtAfI1TTdcfDznmZkggstTEhMwEwGajC0OMC0pWnD9NF+6oApflQzjbutIeBw=="
+}

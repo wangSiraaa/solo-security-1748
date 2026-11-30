@@ -19,6 +19,20 @@ sys.path.insert(0, str(WORKSPACE))
 from cooplib.common import DELIVERABLES, PRIVATE  # noqa: E402
 from cooplib.scenario import build_all  # noqa: E402
 from cooplib.server import serve  # noqa: E402
+from cooplib.audit import AUDIT_BUNDLE_DIR  # noqa: E402
+from cooplib.audit_cashier import (  # noqa: E402
+    evaluate_refund,
+    receipt_balances,
+    record_refund,
+)
+from cooplib.audit_ops import (  # noqa: E402
+    add_cross_library_package,
+    add_small_receipt,
+    build_conclusion,
+    load_case,
+    reopen_order,
+    stage_bundle,
+)
 
 
 def cmd_serve(args: argparse.Namespace) -> int:
@@ -51,6 +65,112 @@ def cmd_verify(args: argparse.Namespace) -> int:
     return subprocess.call(cmd)
 
 
+# ------------------------ subscription-payment audit ------------------------
+
+def _audit_bundle_path(name_or_path: str):
+    p = Path(name_or_path)
+    if p.exists():
+        return p
+    candidate = AUDIT_BUNDLE_DIR / name_or_path
+    if candidate.exists():
+        return candidate
+    raise SystemExit(f"找不到审计包：{name_or_path}")
+
+
+def cmd_audit_audit(args: argparse.Namespace) -> int:
+    bundle = _audit_bundle_path(args.bundle)
+    result = build_conclusion(bundle, args.order, args.payer, now=args.now,
+                              out_name=args.out)
+    print(json.dumps({
+        "wrote": str(result["path"]),
+        "artifact_id": result["artifact_id"],
+        "type": result["envelope"]["data"]["type"],
+        "result": result["envelope"]["data"]["result"],
+    }, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_audit_import(args: argparse.Namespace) -> int:
+    work = stage_bundle(_audit_bundle_path(args.bundle),
+                        Path(args.workdir), args.name)
+    paths = add_cross_library_package(
+        work, args.receipt_id, args.payer, args.amount,
+        args.date, args.orders.split(","),
+        holding_library=args.library, now=args.now)
+    print(json.dumps({"work_bundle": str(work), **paths}, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_audit_add_receipt(args: argparse.Namespace) -> int:
+    work = _audit_bundle_path(args.work_bundle)
+    rel = add_small_receipt(work, args.receipt_id, args.payer, args.amount,
+                            args.date, args.orders.split(","),
+                            source_library=args.library, now=args.now)
+    print(json.dumps({"work_bundle": str(work), "added": rel},
+                     ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_audit_reopen(args: argparse.Namespace) -> int:
+    work = _audit_bundle_path(args.work_bundle)
+    rel = reopen_order(work, args.order, args.reason, now=args.now)
+    print(json.dumps({"work_bundle": str(work), "amendment": rel},
+                     ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_audit_balances(args: argparse.Namespace) -> int:
+    bundle = _audit_bundle_path(args.bundle)
+    case, _hashes, diag = load_case(bundle)
+    lookup = {rid: {"payer": r.payer, "amount": r.amount,
+                    "receipt_date": r.receipt_date,
+                    "eligible_order_ids": list(r.eligible_order_ids)}
+              for rid, r in case.receipts.items()}
+    extra = [Path(p) for p in (args.refund_log or [])]
+    rows = receipt_balances(lookup, now=args.now, extra_refund_logs=extra)
+    if args.payer:
+        rows = [r for r in rows if r["payer"] == args.payer]
+    print(json.dumps({"bundle": str(bundle), "balances": rows},
+                     ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_audit_refund(args: argparse.Namespace) -> int:
+    bundle = _audit_bundle_path(args.bundle)
+    case, _hashes, diag = load_case(bundle)
+    conclusion_path = Path(args.conclusion) if args.conclusion else None
+    if conclusion_path is None:
+        reviews = bundle / "reviews"
+        # Prefer a conclusion whose file name embeds the requested order.
+        preferred = reviews / f"auditor-conclusion-{args.order}.json"
+        if preferred.is_file():
+            conclusion_path = preferred
+        else:
+            candidates = sorted(reviews.glob("auditor-conclusion-*.json"))
+            if not candidates:
+                raise SystemExit("包内没有审计结论；先运行 audit-audit。")
+            conclusion_path = candidates[0]
+    conclusion = json.loads(conclusion_path.read_text(encoding="utf-8"))
+    lookup = diag["raw_receipts"]
+    extra = [Path(p) for p in (args.refund_log or [])]
+    # The bundle may carry another counter's separately exported signed log.
+    default_log = bundle / "cashier" / "other-counter-refunds.jsonl"
+    if default_log.is_file() and default_log not in extra:
+        extra.append(default_log)
+    decision = evaluate_refund(
+        args.receipt_id, args.order, args.payer, args.amount,
+        conclusion, lookup, now=args.now, extra_refund_logs=extra)
+    print(json.dumps(decision, ensure_ascii=False, indent=2))
+    if decision["allowed"] and args.book:
+        envelope = record_refund(args.receipt_id, args.order, args.payer,
+                                 args.amount, source=args.source, now=args.now,
+                                 note=args.note or "")
+        print(json.dumps({"booked": True, "refund_record": envelope},
+                         ensure_ascii=False, indent=2))
+        return 0
+    return 0 if decision["allowed"] else 2
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Archive Cooperative simulation and evidence builder")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -74,6 +194,73 @@ def main(argv: list[str] | None = None) -> int:
     v.add_argument("--json", action="store_true")
     v.add_argument("--out")
     v.set_defaults(func=cmd_verify)
+
+    # Subscription-payment audit line.
+    aa = sub.add_parser("audit-audit",
+                        help="remote auditor: verify evidence and sign a conclusion or dispute")
+    aa.add_argument("bundle")
+    aa.add_argument("--order", required=True)
+    aa.add_argument("--payer", required=True)
+    aa.add_argument("--now", default="2026-11-27T08:00:00Z")
+    aa.add_argument("--out")
+    aa.set_defaults(func=cmd_audit_audit)
+
+    ai = sub.add_parser("audit-import",
+                        help="operator: import a cross-library receipt package into a working copy")
+    ai.add_argument("bundle", help="published source bundle name/path")
+    ai.add_argument("--workdir", required=True)
+    ai.add_argument("--name", required=True)
+    ai.add_argument("--receipt-id", required=True)
+    ai.add_argument("--payer", required=True)
+    ai.add_argument("--amount", type=int, required=True)
+    ai.add_argument("--date", required=True)
+    ai.add_argument("--orders", required=True, help="comma-separated eligible order ids")
+    ai.add_argument("--library", default="城东分馆")
+    ai.add_argument("--now", default="2026-11-27T08:00:00Z")
+    ai.set_defaults(func=cmd_audit_import)
+
+    ar = sub.add_parser("audit-add-receipt",
+                        help="operator: add one indivisible, differently-sized receipt")
+    ar.add_argument("work_bundle")
+    ar.add_argument("--receipt-id", required=True)
+    ar.add_argument("--payer", required=True)
+    ar.add_argument("--amount", type=int, required=True)
+    ar.add_argument("--date", required=True)
+    ar.add_argument("--orders", required=True)
+    ar.add_argument("--library", default="总馆")
+    ar.add_argument("--now", default="2026-11-27T08:00:00Z")
+    ar.set_defaults(func=cmd_audit_add_receipt)
+
+    ao = sub.add_parser("audit-reopen",
+                        help="operator: reopen a declared-settled order via signed amendment")
+    ao.add_argument("work_bundle")
+    ao.add_argument("--order", required=True)
+    ao.add_argument("--reason", required=True)
+    ao.add_argument("--now", default="2026-11-27T08:00:00Z")
+    ao.set_defaults(func=cmd_audit_reopen)
+
+    ab = sub.add_parser("audit-balances",
+                        help="cashier: query each named payer's remaining receipt balance")
+    ab.add_argument("bundle")
+    ab.add_argument("--payer")
+    ab.add_argument("--now", default="2026-11-27T08:00:00Z")
+    ab.add_argument("--refund-log", action="append", default=[])
+    ab.set_defaults(func=cmd_audit_balances)
+
+    af = sub.add_parser("audit-refund",
+                        help="cashier: apply must/payer/retention/balance gates to a refund")
+    af.add_argument("bundle")
+    af.add_argument("--receipt-id", required=True)
+    af.add_argument("--order", required=True)
+    af.add_argument("--payer", required=True)
+    af.add_argument("--amount", type=int, required=True)
+    af.add_argument("--now", default="2026-11-27T08:00:00Z")
+    af.add_argument("--conclusion")
+    af.add_argument("--refund-log", action="append", default=[])
+    af.add_argument("--book", action="store_true", help="append a signed refund record when allowed")
+    af.add_argument("--source", default="本柜")
+    af.add_argument("--note", default="")
+    af.set_defaults(func=cmd_audit_refund)
 
     args = p.parse_args(argv)
     return args.func(args)

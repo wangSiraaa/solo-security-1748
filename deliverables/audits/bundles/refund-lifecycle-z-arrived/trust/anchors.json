@@ -1,0 +1,50 @@
+{
+  "coop-governance-2026": {
+    "public_key": "coop-governance-2026.pub.pem",
+    "sha256": "a3e971540fd6290cbc757be1c45b2295ba2534ba8cbf0d1600685752841940ec"
+  },
+  "old-witness-2023": {
+    "public_key": "old-witness-2023.pub.pem",
+    "sha256": "0a408f75a1595d0269bbeadd6e6efebff74f794e4300bb365f43ae377155461c"
+  },
+  "new-witness-2026": {
+    "public_key": "new-witness-2026.pub.pem",
+    "sha256": "378782fbe2c1b64a6af199b35fa54871353e553423dc114d9df14c44513dbfa6"
+  },
+  "registry-2026": {
+    "public_key": "registry-2026.pub.pem",
+    "sha256": "4e9ea35e0ccc5243ccb5f7f38147852da5e9b60cdbd86e8cc559bf957ebe59ab"
+  },
+  "clerk-li-2025": {
+    "public_key": "clerk-li-2025.pub.pem",
+    "sha256": "69bf825db603e86e7d29f0053a34dfa034896a9a7ad628f51b9c543cadd1d450"
+  },
+  "owner-qixia": {
+    "public_key": "owner-qixia.pub.pem",
+    "sha256": "512cd58049f945c54b8ac098c3b7ee9a77ed5820626d591722a9bd25bf4f6deb"
+  },
+  "audit-governance-2026": {
+    "public_key": "audit-governance-2026.pub.pem",
+    "sha256": "fa5abdc51c7da04de7ef73888a6c34c68398c0d3d5bd484c33c3a556271641a3"
+  },
+  "merchant-book-2023": {
+    "public_key": "merchant-book-2023.pub.pem",
+    "sha256": "e0ec85eaa4d5afa1b938936262ebc8a3bf09c0edf88a9afe17c6d1349742840b"
+  },
+  "payment-clerk-2026": {
+    "public_key": "payment-clerk-2026.pub.pem",
+    "sha256": "d4b329c9a021a844c2db29bedc4798f5edf18f9c52ea8f72927e28840120f506"
+  },
+  "relay-library-2026": {
+    "public_key": "relay-library-2026.pub.pem",
+    "sha256": "1f6fcbc15590aa0b5dd1579d3045f23c953c6a0bb10004ea4710736dc6ecaaf2"
+  },
+  "remote-auditor-2026": {
+    "public_key": "remote-auditor-2026.pub.pem",
+    "sha256": "7b14d1dea26e3dda820498bf59a69fc84bb9a1b0bd6d041568036b20c0ddbd70"
+  },
+  "cashier-2026": {
+    "public_key": "cashier-2026.pub.pem",
+    "sha256": "f71f2e68eed0d96a05d291cae9ccc34bf859cb86fbce1c6b7dc6fa58e26e5694"
+  }
+}

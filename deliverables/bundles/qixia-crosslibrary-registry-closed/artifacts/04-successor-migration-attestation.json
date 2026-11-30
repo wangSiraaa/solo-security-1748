@@ -19,19 +19,19 @@
     },
     "old_receipt": {
       "artifact_id": "old-receipt",
-      "sha256": "d31c23824c7a6c0b5f07539f9565b369688ab6c3ecf952b00f2d3aa1bceac8b4"
+      "sha256": "28deb46516aa717b5658d179181507a6a837ad08332cdf91ee1157862155e0c2"
     },
     "crosschecks": [
       {
         "artifact_id": "crosscheck-2025",
-        "sha256": "14c6ece77dd1780b8818ac1ebbd8981c99192a337878bb15676a3ba82f5fd850"
+        "sha256": "48cbe5b65a73a9e84afa3bbaafb34f0c7403a87978564a95471ba77ef482c6f7"
       }
     ],
     "handover": {
       "artifact_id": "owner-delivery",
-      "sha256": "4d16276373ef92bb73cb4badc0b8e80e33094d65bfb32a2410f8de1d548b5ee8"
+      "sha256": "6b93d85cfd784c6a34be539dbb64b2b64cd578a1a07453cbdbb9c4cafe39ec99"
     },
     "statement": "Successor witness preserves the exact digest and original-time materials; this attestation is not a backdated claim that the successor saw the manuscript in 2025."
   },
-  "signature_b64": "u0WDVormmQo7Kjj/id5L9n+/hMZXjvSsv6Z7f/KkpaFURyzyoNo7t2KXRbUwdiOpVrKgFtOaCcrAw4aTd2+OAg=="
+  "signature_b64": "ksaJiykdPmpqK7kQjLiQXzxhpiAHwkJV47QSpCkh9S/+a96C5vxVoFyxVmYgbrnNeI0xiL2+iII4I/zLhXqNCg=="
 }

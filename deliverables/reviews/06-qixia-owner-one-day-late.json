@@ -7,8 +7,8 @@
   "report": {
     "ok": false,
     "summary": "NOT VERIFIED (1 failure(s)); first break is migration-2026.",
-    "bundle": "/tmp/external-review-06-qixia-owner-one-day-late-3klvd0yl/qixia-late-delivery",
-    "reader_original": "/tmp/external-review-06-qixia-owner-one-day-late-3klvd0yl/qixia-late-delivery/originals/QIXIA-KAO-v3.txt",
+    "bundle": "/tmp/external-review-06-qixia-owner-one-day-late-ynakh1bj/qixia-late-delivery",
+    "reader_original": "/tmp/external-review-06-qixia-owner-one-day-late-ynakh1bj/qixia-late-delivery/originals/QIXIA-KAO-v3.txt",
     "verifier_now": "2026-11-27T09:00:00Z",
     "earliest_admissible_anchor": {
       "artifact_id": "crosscheck-2025",

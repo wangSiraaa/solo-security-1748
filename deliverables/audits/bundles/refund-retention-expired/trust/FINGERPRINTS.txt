@@ -1,0 +1,9 @@
+# Archive Cooperative public-key fingerprints
+# Distribute this file through a second/out-of-band channel in a real deployment.
+
+a3e971540fd6290cbc757be1c45b2295ba2534ba8cbf0d1600685752841940ec  coop-governance-2026.pub.pem  # coop-governance-2026
+0a408f75a1595d0269bbeadd6e6efebff74f794e4300bb365f43ae377155461c  old-witness-2023.pub.pem  # old-witness-2023
+378782fbe2c1b64a6af199b35fa54871353e553423dc114d9df14c44513dbfa6  new-witness-2026.pub.pem  # new-witness-2026
+4e9ea35e0ccc5243ccb5f7f38147852da5e9b60cdbd86e8cc559bf957ebe59ab  registry-2026.pub.pem  # registry-2026
+69bf825db603e86e7d29f0053a34dfa034896a9a7ad628f51b9c543cadd1d450  clerk-li-2025.pub.pem  # clerk-li-2025
+512cd58049f945c54b8ac098c3b7ee9a77ed5820626d591722a9bd25bf4f6deb  owner-qixia.pub.pem  # owner-qixia
